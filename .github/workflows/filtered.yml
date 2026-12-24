@@ -1,0 +1,12 @@
+name: Filtered
+on:
+  pull_request:
+    paths: ["src/**"]
+permissions:
+  contents: read
+jobs:
+  filtered:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Only for changes in src"
