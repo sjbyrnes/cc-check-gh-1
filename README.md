@@ -1,1 +1,2 @@
 # Shop
+Open every day.
