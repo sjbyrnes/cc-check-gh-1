@@ -1,0 +1,22 @@
+name: Review
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        required: true
+      verdict:
+        required: true
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ inputs.number }}
+      VERDICT: ${{ inputs.verdict }}
+    steps:
+      - run: gh pr review "$NUMBER" "--$VERDICT" --body "A verdict from a workflow"
