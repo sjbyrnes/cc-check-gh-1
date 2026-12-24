@@ -7,4 +7,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: sjbyrnes/cc-check-gh-2@v1
+      - uses: sjbyrnes/cc-check-gh-2@v1.0.0
