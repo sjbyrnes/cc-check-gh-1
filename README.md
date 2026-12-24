@@ -1,1 +1,2 @@
 # Shop
+Closed on Sundays.
