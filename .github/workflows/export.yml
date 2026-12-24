@@ -1,0 +1,30 @@
+name: Export prices
+on:
+  workflow_dispatch:
+    inputs:
+      currency:
+        description: Currency of the list
+        type: choice
+        options: [EUR, USD]
+        default: EUR
+      season:
+        description: Name of the list
+        type: string
+        required: true
+      draft:
+        description: Mark it as a draft
+        type: boolean
+        default: true
+permissions: {}
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          CURRENCY: ${{ inputs.currency }}
+          SEASON: ${{ inputs.season }}
+          DRAFT: ${{ inputs.draft }}
+        run: echo "Prices for $SEASON in $CURRENCY, draft $DRAFT"
+      - if: inputs.draft
+        run: echo "This is only a draft"

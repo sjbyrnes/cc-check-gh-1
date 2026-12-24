@@ -1,0 +1,11 @@
+name: Code
+on:
+  pull_request:
+    paths-ignore: ["**.md"]
+permissions: {}
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Not only Markdown has changed"

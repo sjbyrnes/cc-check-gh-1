@@ -1,0 +1,13 @@
+name: Deploy
+on: workflow_dispatch
+permissions: {}
+concurrency:
+  group: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Copying the files"
+      - run: sleep 45
+      - run: echo "Switched to the new version"

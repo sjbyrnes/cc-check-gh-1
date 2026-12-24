@@ -1,0 +1,65 @@
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      break:
+        type: boolean
+        default: false
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          BREAK: ${{ inputs.break }}
+        run: |
+          echo "Testing"
+          test "$BREAK" = false
+      - run: echo "Plain step after the tests"
+      - if: failure()
+        run: echo "Step with failure()"
+      - if: ${{ !cancelled() }}
+        run: echo "Step with !cancelled()"
+      - if: github.ref == 'refs/heads/main'
+        run: echo "Step for main only"
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Packing"
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Publishing"
+  only-main:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "On main"
+  after-main:
+    needs: only-main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "After it"
+  tell:
+    needs: test
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "The tests failed"
+  report:
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULT: ${{ needs.test.result }}
+        run: echo "The tests ended with $RESULT"

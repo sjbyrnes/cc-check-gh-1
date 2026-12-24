@@ -1,0 +1,16 @@
+name: Newest only
+on:
+  push:
+    branches: [busy]
+permissions: {}
+concurrency:
+  group: newest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Started"
+      - run: sleep 60
+      - run: echo "Finished"
