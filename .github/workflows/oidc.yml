@@ -1,0 +1,26 @@
+name: Identity
+on: workflow_dispatch
+permissions:
+  id-token: write
+jobs:
+  branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: &claims
+      - name: Print the claims, without the token or its signature
+        run: |
+          curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL" > token.json
+          python3 - <<'PY'
+          import base64, json, re
+          part = json.load(open("token.json"))["value"].split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
+          for name in ("iss", "aud", "sub", "environment", "ref", "event_name", "runner_environment"):
+              print(name, "=", re.sub(r"\d{3,}", "ID", str(claims.get(name))))
+          print("minutes =", (claims["exp"] - claims["iat"]) // 60)
+          PY
+          rm token.json
+  environment:
+    environment: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *claims

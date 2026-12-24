@@ -1,0 +1,17 @@
+name: Anchors
+on: workflow_dispatch
+permissions: {}
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: &shop
+      CURRENCY: EUR
+    steps:
+      - run: echo "first uses $CURRENCY"
+  second:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: *shop
+    steps:
+      - run: echo "second uses $CURRENCY"

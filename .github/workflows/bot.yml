@@ -1,0 +1,23 @@
+name: Bot
+on: workflow_dispatch
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git config user.name "Ana"
+          git config user.email "ana@example.com"
+          git switch -c bot-change
+          echo "Changed by a job" >> README.md
+          git commit -am "Change the README from a job"
+          git push -u origin bot-change
+      - run: gh pr create --title "Change the README from a job" --body "Made by a workflow." --base main --head bot-change
+      - run: gh workflow run events.yml --ref main

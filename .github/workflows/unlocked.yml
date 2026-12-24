@@ -1,0 +1,9 @@
+name: Unlocked
+on: workflow_dispatch
+permissions: {}
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: sjbyrnes/cc-check-gh-2@v1

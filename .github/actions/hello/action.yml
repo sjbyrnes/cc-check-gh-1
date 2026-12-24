@@ -1,0 +1,7 @@
+name: Hello
+description: Says hello
+runs:
+  using: composite
+  steps:
+    - run: echo "Hello from the shop's own action"
+      shell: bash

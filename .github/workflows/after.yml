@@ -1,0 +1,24 @@
+name: After
+on:
+  workflow_run:
+    workflows: [Events]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  after:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: What this run gets
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          SECRET: ${{ secrets.INVENTED_KEY }}
+        run: |
+          echo "event=$GITHUB_EVENT_NAME ref=$GITHUB_REF"
+          echo "sha=$GITHUB_SHA head=$HEAD_SHA"
+          echo "workflow file from $GITHUB_WORKFLOW_SHA"
+          if [ -n "$SECRET" ]; then echo "secret=present"; else echo "secret=empty"; fi
+      - uses: actions/github-script@v9
+        with:
+          script: console.log("cache mode is " + process.env.ACTIONS_CACHE_MODE)

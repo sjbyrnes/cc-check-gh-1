@@ -1,0 +1,20 @@
+name: Merge key
+# wrong: whether GitHub takes a merge key is what this file finds out
+on: workflow_dispatch
+permissions: {}
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: &shop
+      CURRENCY: EUR
+    steps:
+      - run: echo "first uses $CURRENCY"
+  second:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      <<: *shop
+      TAX: "21"
+    steps:
+      - run: echo "second uses $CURRENCY and $TAX"
