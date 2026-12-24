@@ -1,0 +1,10 @@
+name: Title, unsafe
+# wrong: the title becomes a part of the command, which is what this file shows
+on: pull_request
+permissions: {}
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Title is ${{ github.event.pull_request.title }}"

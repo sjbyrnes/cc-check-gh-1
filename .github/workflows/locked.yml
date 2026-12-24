@@ -1,0 +1,10 @@
+name: Locked
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: sjbyrnes/cc-check-gh-2@v1

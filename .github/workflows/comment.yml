@@ -1,0 +1,29 @@
+name: Comment
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: pull-request
+          path: from-the-pull-request
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          NUMBER=$(cat from-the-pull-request/number.txt)
+          if [[ ! "$NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "That is not a number, so nothing is done with it."
+            exit 1
+          fi
+          gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "The tests ended with: $RESULT"

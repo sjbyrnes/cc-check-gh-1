@@ -1,0 +1,20 @@
+name: Check
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm test
+      - if: ${{ !cancelled() }}
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: echo "$NUMBER" > number.txt
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: pull-request
+          path: number.txt

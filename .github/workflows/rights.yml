@@ -1,0 +1,14 @@
+name: Rights
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SHOP_KEY: ${{ secrets.INVENTED_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: sjbyrnes/cc-check-gh-2@v1
+      - run: git status --short
