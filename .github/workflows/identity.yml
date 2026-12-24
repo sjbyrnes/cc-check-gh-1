@@ -1,0 +1,34 @@
+name: Identity
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  id-token: write
+jobs:
+  branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: &claims
+      - name: Print the claims, without the token or its signature
+        run: |
+          curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=shop-deploy" > token.json
+          python3 - <<'PY'
+          import base64, json, re
+          part = json.load(open("token.json"))["value"].split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
+          for name in ("iss", "aud", "sub", "repository", "ref", "environment", "event_name"):
+              print(name, "=", re.sub(r"\d{3,}", "ID", str(claims.get(name))))
+          print("valid for", (claims["exp"] - claims["iat"]) // 60, "minutes")
+          PY
+          rm token.json
+  environment:
+    environment: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *claims
+  without-permission:
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "address of the token service = ${ACTIONS_ID_TOKEN_REQUEST_URL:-none}"

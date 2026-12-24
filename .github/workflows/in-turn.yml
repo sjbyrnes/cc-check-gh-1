@@ -1,0 +1,14 @@
+name: in-turn
+on: workflow_dispatch
+permissions: {}
+jobs:
+  deploy:
+    environment: staging
+    concurrency:
+      group: deploy-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: date -u +"start %H:%M:%S"
+      - run: sleep 40
+      - run: date -u +"end %H:%M:%S"

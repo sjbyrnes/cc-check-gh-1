@@ -1,0 +1,39 @@
+name: Deploy
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm test
+      - run: mkdir dist && cp src/total.js dist/ && date +%s%N > dist/build.txt
+      - run: cat dist/build.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shop
+          path: dist
+  staging:
+    needs: build
+    environment: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: &deploy
+      - uses: actions/download-artifact@v8
+        with:
+          name: shop
+          path: dist
+      - env:
+          ADDRESS: ${{ vars.ADDRESS }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          echo "Deploying build $(cat dist/build.txt) to $ADDRESS"
+          if [ -n "$DEPLOY_KEY" ]; then echo "The key is there"; else echo "The key is empty"; fi
+  production:
+    needs: staging
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps: *deploy

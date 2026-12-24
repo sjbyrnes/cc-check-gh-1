@@ -1,0 +1,14 @@
+name: No environment
+on: workflow_dispatch
+permissions: {}
+jobs:
+  without:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          ADDRESS: ${{ vars.ADDRESS }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          echo "address=$ADDRESS"
+          if [ -n "$DEPLOY_KEY" ]; then echo "key=present"; else echo "key=empty"; fi

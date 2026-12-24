@@ -1,0 +1,10 @@
+{
+  "name": "shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node --check src/total.js",
+    "test": "node --test"
+  }
+}
