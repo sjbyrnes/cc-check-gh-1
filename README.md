@@ -1,3 +1,3 @@
-# Test repository
+# Shop
 
-Test repository of a check harness. Everything in it is invented, and removed after each run.
+The website of a small shop.
