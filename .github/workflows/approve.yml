@@ -1,0 +1,19 @@
+name: Approve
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        required: true
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ inputs.number }}
+    steps:
+      - run: gh pr review "$NUMBER" --approve
