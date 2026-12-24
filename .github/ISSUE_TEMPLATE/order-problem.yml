@@ -1,0 +1,14 @@
+name: Problem with an order
+description: An order that went wrong
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page were you on?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, step by step?
