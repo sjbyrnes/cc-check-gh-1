@@ -1,0 +1,19 @@
+name: Scope
+on: workflow_dispatch
+permissions: {}
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - id: prices
+        uses: actions/cache@v6
+        with:
+          path: prices.txt
+          key: prices-1
+      - env:
+          HIT: ${{ steps.prices.outputs.cache-hit }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "hit [$HIT]"
+          cat prices.txt || echo "Made on $BRANCH" > prices.txt

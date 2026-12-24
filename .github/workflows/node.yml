@@ -1,0 +1,18 @@
+name: Node
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  whatever-is-there:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: node --version
+  chosen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: node --version

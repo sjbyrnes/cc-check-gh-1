@@ -1,0 +1,11 @@
+name: Hidden
+on: workflow_dispatch
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: exit 1
+        continue-on-error: true
+      - run: echo "Going on"

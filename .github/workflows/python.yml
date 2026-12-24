@@ -1,0 +1,26 @@
+name: Python
+on: workflow_dispatch
+permissions: {}
+jobs:
+  no-quotes:
+    strategy:
+      matrix:
+        python: [3.10]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python --version
+  quotes:
+    strategy:
+      matrix:
+        python: ["3.10"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python --version
