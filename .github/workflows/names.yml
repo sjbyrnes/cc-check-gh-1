@@ -1,0 +1,58 @@
+name: Names
+on: workflow_dispatch
+permissions: {}
+jobs:
+  container-by-name:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    container: postgres:18
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: invented
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-retries 10
+    steps:
+      - env:
+          PGPASSWORD: invented
+        run: psql -h postgres -U postgres -c "select 300 + 250 as total"
+  container-by-localhost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    container: postgres:18
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: invented
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-retries 10
+    steps:
+      - env:
+          PGPASSWORD: invented
+        run: psql -h localhost -U postgres -c "select 300 + 250 as total"
+  runner-by-name:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: invented
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-retries 10
+    steps:
+      - env:
+          PGPASSWORD: invented
+        run: psql -h postgres -U postgres -c "select 300 + 250 as total"
