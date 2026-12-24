@@ -1,3 +1,3 @@
-export function total(prices) {
-  return prices.reduce((sum, price) => sum + price, 0);
+export function sum(prices) {
+  return prices.reduce((all, price) => all + price, 0);
 }
