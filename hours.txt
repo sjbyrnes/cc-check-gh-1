@@ -1,3 +1,4 @@
 Open Monday to Friday, 9 to 17.
 Closed on holidays.
 Open late on Thursdays.
+Open on the first Sunday of a month.
